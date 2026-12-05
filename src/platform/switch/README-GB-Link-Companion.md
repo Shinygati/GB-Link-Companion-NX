@@ -86,6 +86,6 @@ This build was cross-compiled with devkitA64 and ounce-devkit 20261115b (libounc
 - Game Boy cartridge code from [GB-Link Cart Doctor](https://github.com/GB-Link/gb-cart-doctor-web) (GPL-3.0)
 - Generation 1/2 save code ported from [PKHeX](https://github.com/kwsch/PKHeX) (GPL-3.0)
 
-The GB-Link Companion additions are GPL-3.0-only, and mGBA keeps its MPL-2.0 notices. Credits to the GB-Link team (Cashton) and vrodin (Burn2Slot).
+The GB-Link Companion additions are GPL-3.0-only, and mGBA keeps its MPL-2.0 notices. Credits to the GB-Link team (Ashton) and vrodin (Burn2Slot).
 
 To build, install ounce-devkit and devkitPro, set `DEVKITPRO`, put `$DEVKITPRO/tools/bin` on `PATH`, and run `bash src/platform/switch/build-hen.sh`. The output is `build-hen/switch/mgba.nro`. The plugin builds with `make` in `gblink-usb-plugin/` (output `gblink-usb.nso`).

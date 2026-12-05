@@ -1,12 +1,12 @@
 # GB-Link Companion NX
 
-**GB-Link Companion** for Nintendo Switch 2 (kaiHEN) and **GB-Link Companion NX** for Nintendo Switch 1 (Atmosphère): play your real Game Boy Advance and Game Boy cartridges in mGBA with their saves, link games online, and manage your Pokémon, all through a [GB-Link](https://gblink.io) USB adapter plugged straight into the console.
+**GB-Link Companion** for Nintendo Switch 2 (kaiHEN) and **GB-Link Companion NX** for Nintendo Switch 1 (Atmosphère): play your real Game Boy Advance and Game Boy cartridges in [mGBA](https://github.com/mgba-emu/mgba) with their saves, link games online, and manage your Pokémon, all through a [GB-Link](https://gblink.io) USB adapter plugged straight into the console.
 
 GB-Link Companion for Switch 2 runs mGBA under kaiHEN, and GB-Link Companion NX is the same app for a Switch 1 running Atmosphère homebrew. Both talk to a GB-Link adapter plugged **straight into the console**:
 - **Handheld:** the GB-Link in the USB-C port (on a Switch 1, through a USB-C OTG adapter).
 - **Docked:** the GB-Link in one of the dock's USB ports.
 
-The Switch 2's USB host service is a different service from the Switch 1's, which is why the usual homebrew USB code was refused there. The Switch 2 version speaks the Switch 2 form of it (as worked out by USB Tool for Switch 2 and nx2-flow) and uses the GB-Link's WebUSB interface, the same one the GB-Link launcher web page uses. It writes what happens to `/switch/GB-Link/usb-log.txt`.
+The Switch 2's USB host service is a different service from the Switch 1's, which is why the usual homebrew USB code was refused there. The Switch 2 version speaks the Switch 2 form of it (as worked out by USB Tool for Switch 2 and nx2-flow) and uses the GB-Link's WebUSB interface, the same one the [GB-Link launcher](https://launcher.gblink.io) web page uses. It writes what happens to `/switch/GB-Link/usb-log.txt`.
 
 Online link needs the internet: the Switch talks to the servers itself.
 
@@ -98,7 +98,7 @@ The GBA can't be a controller for these games, because it is busy being a Game B
 
 ## Online link (Celio)
 
-**Online link** in the main menu links GBA games with players anywhere, through Celio, the server celi0.link uses:
+**Online link** in the main menu links GBA games with players anywhere, through Celio, the server [celi0.link](https://celi0.link) uses:
 - **Pokémon** Ruby, Sapphire, Emerald, FireRed and LeafGreen: trades, battles and record mixing.
 - **Advance Wars** and **Advance Wars 2**: Link Mode battles.
 - **Other GBA games** that link by cable in multiplayer mode. These may not work.
@@ -111,15 +111,15 @@ Choose the game, then how you'll play. Players on real GBAs and players on ROMs 
 
 ## Online link: Game Boy and Game Boy Color games
 
-The same **Online link** menu lists these games under **Game Boy**. They link through gblink.io's game servers, so you can play people using the gblink.io pages in a browser too:
+The same **Online link** menu lists these games under **Game Boy**. They link through [gblink.io](https://gblink.io)'s game servers, so you can play people using the gblink.io pages in a browser too:
 - **Tetris**: Tetris, Tetris 2, Tetris Blast, Tetris DX, Tetris Attack and Tetris Plus (Tetrilink).
 - **Yoshi**: Yoshi and Yoshi's Cookie (Yoshilink).
 - **Dr. Mario**.
 - **Pokémon TCG**: Pokémon Trading Card Game and Pokémon Card GB2 duels.
-- **Pokémon Red, Blue, Yellow, Gold, Silver, Crystal**: trades, the trade pool, battles and the Time Capsule (PokemonGB Online).
+- **Pokémon Red, Blue, Yellow, Gold, Silver, Crystal**: trades, the trade pool, battles and the Time Capsule (PokemonGB Online, built on PokemonGB_Online_Trades).
 - **Pokémon Ruby, Sapphire, Emerald, FireRed, LeafGreen**: trades and the trade pool through PokemonGB Online. These need a real GBA.
 
-For each game, the app runs that game's own gblink.io web client in a built-in JavaScript engine (QuickJS). The link protocols, the server messages and the timing are the pages' own.
+For each game, the app runs that game's own gblink.io web client in a built-in JavaScript engine (QuickJS-ng). The link protocols, the server messages and the timing are the pages' own.
 - **Real Game Boy:** the cartridge is in a Game Boy, with its link cable in the GB-Link. The session screen lists the choices the page would show (music, start, next round...); use the D-pad and A.
 - **ROM here in mGBA:** choose the ROM, and the game starts with an emulated GB-Link (firmware 3.0) on its link port. The session shows beside the game: **L** steps through the choices and **R** presses one. Closing the game ends the session.
 
@@ -139,13 +139,13 @@ Both versions build from this one tree.
 
 **GB-Link Companion NX (Switch 1):** install devkitPro with libnx and the Switch portlibs, set `DEVKITPRO`, put `$DEVKITPRO/tools/bin` on `PATH`, and run `bash src/platform/switch/build-switch1.sh`. The output is `build-switch1/switch/mgba.nro`.
 
-**GB-Link Companion (Switch 2):** install ounce-devkit (as `libounce` in your devkitPro tree) and devkitPro, set `DEVKITPRO`, put `$DEVKITPRO/tools/bin` on `PATH`, and run `bash src/platform/switch/build-hen.sh`. The output is `build-hen/switch/mgba.nro`.
+**GB-Link Companion (Switch 2):** install ounce-devkit from the kaiHEN developers (as `libounce` in your devkitPro tree) and devkitPro, set `DEVKITPRO`, put `$DEVKITPRO/tools/bin` on `PATH`, and run `bash src/platform/switch/build-hen.sh`. The output is `build-hen/switch/mgba.nro`.
 
 Where things are:
 - `src/platform/switch/gblink-*.c`: GB-Link Companion itself (menus, cartridge saves, Pokémon Bank, status screens, online link, USB, firmware installer).
 - `src/platform/switch/gblink-assets/`: files bundled into the app (the GBA helper, Cart Doctor programs, the gblink.io web clients, GB-Link firmware 3.0.0).
 - `gba-helper/`: source of the GBA helper program that's sent to the GBA by multiboot (built from Burn2Slot for GB-Link).
-- Everything else is [mGBA](https://github.com/mgba-emu/mgba) 0.10.5 with the Switch 2 port by wowilookgood; its original README is in `docs/mgba/`.
+- Everything else is [mGBA](https://github.com/mgba-emu/mgba) 0.10.5 with the [Switch 2 port by wowilookgood](https://github.com/wowilookgood/mgba/tree/switch2); its original README is in `docs/mgba/`.
 
 ## License
 
@@ -155,6 +155,6 @@ It's built on mGBA, whose files keep their own **Mozilla Public License 2.0** no
 
 ## Credits
 
-GB-Link Companion is made by **Shinygati**, with thanks to everyone whose work it builds on: the GB-Link team (**Cashton**), the Celio-Link and gblink.io projects, **endrift** and the mGBA contributors, **wowilookgood**, **vrodin**, **kwsch** and the PKHeX contributors, the pret contributors, the kaiHEN and devkitPro developers, and more. See [CREDITS.md](CREDITS.md) for the full list.
+GB-Link Companion is made by **Shinygati**, with thanks to everyone whose work it builds on: the [GB-Link](https://gblink.io) team (**Ashton** and **Starlarkus**) and the [GB-Link firmware](https://github.com/GB-Link/gblink-firmware), the [Celio-Link](https://celi0.link) and [gblink.io](https://gblink.io) projects, **endrift** and the [mGBA](https://github.com/mgba-emu/mgba) contributors, **wowilookgood** ([mGBA for Switch 2](https://github.com/wowilookgood/mgba/tree/switch2)), **vrodin** (Burn2Slot), **kwsch** and the PKHeX contributors, the pret contributors, the kaiHEN and devkitPro developers, and more. See [CREDITS.md](CREDITS.md) for the full list.
 
 GB-Link Companion isn't affiliated with or endorsed by Nintendo, The Pokémon Company, Game Freak, Intelligent Systems or the GB-Link project. Game names and trademarks belong to their owners.
