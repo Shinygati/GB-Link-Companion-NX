@@ -1,0 +1,27 @@
+*.user*
+*~
+*.swp
+*.pyc
+
+/build
+/build-*
+/.vs
+
+*.a
+*.dylib
+*.dll
+*.exe
+*.o
+*.so
+CMakeCache.txt
+CMakeFiles
+CMakeSettings.json
+version.c
+.DS_Store
+
+# GB-Link Companion builds
+/build-hen
+/build-switch1
+*.nro
+*.nso
+*.elf

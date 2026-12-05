@@ -1,0 +1,9 @@
+# GB-Link Companion for Switch 1 (Atmosphere homebrew, libnx): mGBA with the companion built in
+include(${CMAKE_CURRENT_LIST_DIR}/CMakeToolchain.txt)
+set(GBLINK_COMPANION ON)
+# Otherwise CMake can pick up the host's package configs
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY CACHE INTERNAL "")
+get_filename_component(mgba_root "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+set(gblink_flags "-DGBLINK_COMPANION -ffile-prefix-map=${mgba_root}=. -ffile-prefix-map=${DEVKITPRO}=/opt/devkitpro")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${gblink_flags}" CACHE INTERNAL "c compiler flags")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${gblink_flags}" CACHE INTERNAL "cxx compiler flags")

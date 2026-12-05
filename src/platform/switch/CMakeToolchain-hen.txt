@@ -1,0 +1,22 @@
+# Switch 2 homebrew with the devkit: libounce in place of libnx, and the
+# Switch 2 portlibs searched before the Switch 1 ones
+if(DEFINED ENV{DEVKITPRO})
+	set(ENV{LIBNX} "$ENV{DEVKITPRO}/libounce")
+endif()
+include(${CMAKE_CURRENT_LIST_DIR}/CMakeToolchain.txt)
+set(SWITCH2 ON)
+set(GBLINK_COMPANION ON)
+
+set(CMAKE_FIND_ROOT_PATH ${DEVKITA64}/${CMAKE_LIBRARY_ARCHITECTURE} ${DEVKITPRO}/portlibs/switch2 ${DEVKITPRO}/portlibs/switch)
+# Otherwise CMake can pick up the host's package configs, e.g. Homebrew's libzip
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY CACHE INTERNAL "")
+
+# libounce's headers need __SWITCH2__. The prefix maps keep the build machine's
+# folders out of the binary.
+get_filename_component(mgba_root "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+set(switch2_flags "-D__SWITCH2__ -DGBLINK_COMPANION -I${DEVKITPRO}/portlibs/switch2/include -ffile-prefix-map=${mgba_root}=. -ffile-prefix-map=${DEVKITPRO}=/opt/devkitpro")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${switch2_flags}" CACHE INTERNAL "c compiler flags")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${switch2_flags}" CACHE INTERNAL "cxx compiler flags")
+set(CMAKE_ASM_FLAGS "${CMAKE_ASM_FLAGS} ${switch2_flags}" CACHE INTERNAL "assembler flags")
+# libEGL.a is a linker script that pulls in libraries from both sets of portlibs
+set(CMAKE_EXE_LINKER_FLAGS "-L${DEVKITPRO}/portlibs/switch2/lib -L${DEVKITPRO}/portlibs/switch/lib ${CMAKE_EXE_LINKER_FLAGS}" CACHE INTERNAL "exe link flags")

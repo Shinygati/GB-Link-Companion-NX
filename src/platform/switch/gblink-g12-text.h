@@ -1,0 +1,51 @@
+/* SPDX-License-Identifier: GPL-3.0-only
+ * PKHeX's StringConverter1/2 (English and other international games), as ASCII. */
+static const char* const g12Text1[256] = {
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, "*", NULL, NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL, "@", "#", "\"", "\"", NULL, "...", NULL, NULL,
+	NULL, "-", "-", "-", "-", "-", "-", " ", "A", "B", "C", "D",
+	"E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P",
+	"Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "(", ")",
+	":", ";", "[", "]", "a", "b", "c", "d", "e", "f", "g", "h",
+	"i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t",
+	"u", "v", "w", "x", "y", "z", "a", "e", "e", "u", "A", "A",
+	"A", "O", "U", "a", "o", "u", "E", "E", "I", "I", "N", "O",
+	"O", "U", "U", "a", "i", "i", "n", "o", "o", "u", "o", NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, "<", "'", "'", "PK", "MN", "-",
+	NULL, NULL, "?", "!", ".", "&", "%", ">", ">", ">", "v", "M",
+	"Y", "x", ".", "/", ",", "F", "0", "1", "2", "3", "4", "5",
+	"6", "7", "8", "9"
+};
+
+static const char* const g12Text2[256] = {
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, " ", NULL, NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, "*", NULL, NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL, "@", "#", "\"", "\"", NULL, "...", NULL, NULL,
+	NULL, "-", "-", "-", "-", "-", "-", " ", "A", "B", "C", "D",
+	"E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P",
+	"Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "(", ")",
+	":", ";", "[", "]", "a", "b", "c", "d", "e", "f", "g", "h",
+	"i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t",
+	"u", "v", "w", "x", "y", "z", "a", "e", "e", "u", "A", "A",
+	"A", "O", "U", "a", "o", "u", "E", "E", "I", "I", "N", "O",
+	"O", "U", "U", "a", "'d", "'l", "'m", "'r", "'s", "'t", "'v", NULL,
+	NULL, NULL, NULL, NULL, NULL, NULL, NULL, "<", "'", "PK", "MN", "-",
+	"+", NULL, "?", "!", ".", "&", "%", ">", ">", ">", "v", "M",
+	"Y", "x", ".", "/", ",", "F", "0", "1", "2", "3", "4", "5",
+	"6", "7", "8", "9"
+};
