@@ -8,7 +8,7 @@ Attribution here describes where things come from; it doesn't mean any of these 
 
 | Project / people | What it gives this app | License |
 | --- | --- | --- |
-| [GB-Link](https://gblink.io): the GB-Link team, including **Ashton** and **Starlarkus** | The GB-Link USB adapter, its protocol, and the launcher and tools this app is built around | — |
+| [GB-Link](https://gblink.io): the GB-Link team: **Ashton**, **Starlarkus**, **Raf** and **Lorenzooone** | The GB-Link USB adapter, its protocol, and the launcher and tools this app is built around | — |
 | [GB-Link firmware](https://github.com/GB-Link/gblink-firmware): the GB-Link and Celio-Link firmware contributors | Firmware 3.0.0, bundled unchanged (`gblink.v3.0.0.uf2`, tag v3.0.0, commit `0ffbcd5`) and installed by the app; its USB and link protocols | GPL-3.0 ([text](LICENSES/GB-Link-Firmware-GPL-3.0.txt)) |
 | [Celio-Link](https://celi0.link) (celi0.link): the Celio-Link project | The Celio online link server and session protocol used for GBA online link | — |
 | [GB-Link Cart Doctor](https://github.com/GB-Link/gb-cart-doctor-web): the GB-Link team and contributors | Game Boy / Game Boy Color cartridge code and the GBA programs for it (`gblink-assets/cartdoctor/`); it credits **FIX94**'s GBA Link Cable Dumper in its lineage | GPL-3.0 ([text](LICENSES/GB-Link-Cart-Doctor-GPL-3.0.txt)) |
