@@ -18,12 +18,10 @@ Online link needs the internet: the Switch talks to the servers itself.
 | Main menu | Online link: GBA games through Celio, Game Boy games through gblink.io |
 | ![Online link session: Pokémon with a GBA cartridge](docs/screenshots/celio-session.png) | ![Online link session: Advance Wars 2 from a ROM](docs/screenshots/celio-advance-wars.png) |
 | A Pokémon session, linked (GBA cartridge in mGBA) | An Advance Wars 2 session from a ROM, waiting for the other player |
-| ![Pokémon Bank](docs/screenshots/pokemon-bank.png) | ![ROM browser](docs/screenshots/rom-browser.png) |
-| Pokémon Bank: six Pokémon just deposited from the cartridge (left) into the bank (right) | The ROM browser |
-| ![Settings](docs/screenshots/settings.png) | |
-| Settings, with the built-in GB-Link firmware 3.0.0 installer | |
+| ![ROM browser](docs/screenshots/rom-browser.png) | ![Settings](docs/screenshots/settings.png) |
+| The ROM browser | Settings, with the built-in GB-Link firmware 3.0.0 installer |
 
-The screenshots are the app's own drawing code rendered off the console. In the Pokémon Bank, the Pokémon icons and names come from your own game (an Emerald, FireRed or LeafGreen ROM on the microSD card, or the cartridge), so this preview shows species numbers instead.
+The screenshots are the app's own drawing code rendered off the console.
 
 ## GB-Link firmware 3.0.0
 
